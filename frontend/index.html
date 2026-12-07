@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up and Log In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card">
+        <h1>My App</h1>
+
+        <!-- ========== SIGN UP / LOG IN ========== -->
+        <section id="auth-section">
+            <!-- Two tabs to switch between the forms -->
+            <div class="tabs">
+                <button type="button" id="tab-login" class="tab active">Log In</button>
+                <button type="button" id="tab-signup" class="tab">Sign Up</button>
+            </div>
+
+            <!-- Success and error messages appear here -->
+            <p id="message" class="message hidden" role="status"></p>
+
+            <!-- Log in form -->
+            <form id="login-form">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" placeholder="you@example.com" required>
+
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Your password" required>
+
+                <button type="submit" class="btn">Log In</button>
+            </form>
+
+            <!-- Sign up form -->
+            <form id="signup-form" class="hidden">
+                <label for="signup-name">Name</label>
+                <input type="text" id="signup-name" placeholder="Your name" minlength="2" required>
+
+                <label for="signup-email">Email</label>
+                <input type="email" id="signup-email" placeholder="you@example.com" required>
+
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="At least 8 characters" minlength="8" required>
+
+                <button type="submit" class="btn">Create Account</button>
+            </form>
+        </section>
+
+        <!-- ========== SHOWN AFTER LOGGING IN ========== -->
+        <section id="welcome-section" class="hidden">
+            <h2>Welcome, <span id="user-name"></span>!</h2>
+            <p>You are logged in as <strong id="user-email"></strong>.</p>
+            <button type="button" id="logout-btn" class="btn btn-secondary">Log Out</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

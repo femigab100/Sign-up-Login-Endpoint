@@ -1,0 +1,6 @@
+# Never upload your real passwords and secrets
+.env
+
+# Python
+__pycache__/
+venv

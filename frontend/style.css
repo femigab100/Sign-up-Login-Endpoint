@@ -1,0 +1,153 @@
+/* style.css: simple styling for the signup and login page */
+
+:root {
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --page: #eef2f7;
+    --green-bg: #dcfce7;
+    --green-text: #166534;
+    --red-bg: #fee2e2;
+    --red-text: #991b1b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background-color: var(--page);
+}
+
+/* The white box in the middle of the page */
+.card {
+    width: 100%;
+    max-width: 380px;
+    padding: 32px 28px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 26px;
+    text-align: center;
+}
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+/* Log In / Sign Up tabs */
+.tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+}
+
+.tab.active {
+    color: var(--blue);
+    font-weight: bold;
+    border-bottom-color: var(--blue);
+}
+
+/* Forms */
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background-color: var(--blue);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--blue-dark);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    color: var(--text);
+    background-color: #e5e7eb;
+}
+
+.btn-secondary:hover {
+    background-color: #d1d5db;
+}
+
+/* Success and error messages */
+.message {
+    margin: 0 0 6px;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+.message.success {
+    color: var(--green-text);
+    background-color: var(--green-bg);
+}
+
+.message.error {
+    color: var(--red-text);
+    background-color: var(--red-bg);
+}
+
+/* JavaScript adds and removes this class to show and hide things */
+.hidden {
+    display: none;
+}
