@@ -7,7 +7,7 @@ A small full-stack app: a **sign up** form, a **log in** form, and a welcome scr
 | Frontend | HTML, CSS, JavaScript |
 | Backend | FastAPI, Pydantic |
 | Database | MySQL, SQLAlchemy, PyMySQL |
-| Security | bcrypt (password hashing), JWT (login tokens) |
+| Security | bcrypt (password hashing)|
 
 ## Project structure
 
@@ -50,7 +50,6 @@ pip install -r requirements.txt
 
 ```powershell
 copy .env.example .env
-python -c "import secrets; print(secrets.token_hex(32))"     # paste this as SECRET_KEY
 ```
 
 **4. Start the server** (still inside `backend`):
@@ -65,8 +64,7 @@ uvicorn main:app --reload
 
 1. **Sign up:** `script.js` sends the name, email and password to `POST /register`. The API checks the data (Pydantic), makes sure the email is not taken, hashes the password with bcrypt, and saves the user in MySQL.
 2. **Log in:** `script.js` sends the email and password to `POST /login`. The API checks the password against the saved hash and returns a **token** (JWT) that lasts one hour.
-3. **Stay logged in:** the browser saves the token. `script.js` sends it to `GET /me`, which returns the user's name and email for the welcome screen.
-4. **Log out:** the browser forgets the token.
+3. **Log out:** the browser forgets the token.
 
 ## API endpoints
 
@@ -74,7 +72,7 @@ uvicorn main:app --reload
 |---|---|---|
 | POST | `/register` | Create an account (201, or 400 if the email exists) |
 | POST | `/login` | Log in and get a token (401 if the details are wrong) |
-| GET | `/me` | Get the logged-in user (needs the token) |
+
 
 ## Good to know
 
